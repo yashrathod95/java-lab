@@ -12,7 +12,6 @@ public class Question04 {
 
     static Node head, tail;
 
-    // insert at the end, linking both prev and next
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -24,7 +23,6 @@ public class Question04 {
         }
     }
 
-    // line 1: head -> tail using next, line 2: tail -> head using prev
     static void printBoth() {
         if (head == null) {
             System.out.println("Empty");
@@ -58,7 +56,7 @@ public class Question04 {
         if (cur.prev != null) {
             cur.prev.next = cur.next;
         } else {
-            head = cur.next; // deleting the head
+            head = cur.next; 
         }
         if (cur.next != null) {
             cur.next.prev = cur.prev;
