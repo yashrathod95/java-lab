@@ -12,7 +12,6 @@ public class Question08 {
 
     static Node head, tail;
 
-    // insert at the end, linking both prev and next
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -24,7 +23,6 @@ public class Question08 {
         }
     }
 
-    // line 1: head -> tail using next, line 2: tail -> head using prev
     static void printBoth() {
         if (head == null) {
             System.out.println("Empty");
@@ -53,7 +51,6 @@ public class Question08 {
         Node left = head, right = tail;
         boolean palindrome = true;
 
-        // stop when the pointers meet (odd length) or cross (even length)
         while (left != null && left != right && right.next != left) {
             if (left.data != right.data) {
                 palindrome = false;
