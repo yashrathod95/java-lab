@@ -12,7 +12,6 @@ public class Question15 {
 
     static Node head, tail;
 
-    // insert at the end and keep the list circular (last.next = head)
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -25,7 +24,6 @@ public class Question15 {
         }
     }
 
-    // stop when we come back to the starting node
     static void printCircular(Node start) {
         if (start == null) {
             System.out.println("Empty");
@@ -61,9 +59,9 @@ public class Question15 {
 
             if (found) {
                 if (cur == cur.next) {
-                    head = null; // only one node and it was deleted
+                    head = null; 
                 } else {
-                    prev.next = cur.next; // if cur was head, last node now points to the new head
+                    prev.next = cur.next; 
                     if (cur == head) head = cur.next;
                 }
             }
