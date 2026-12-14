@@ -12,7 +12,6 @@ public class Question02 {
 
     static Node head, tail;
 
-    // insert at the end, linking both prev and next
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -23,8 +22,7 @@ public class Question02 {
             tail = node;
         }
     }
-
-    // line 1: head -> tail using next, line 2: tail -> head using prev
+    
     static void printBoth() {
         if (head == null) {
             System.out.println("Empty");
@@ -52,7 +50,6 @@ public class Question02 {
         for (int i = 0; i < n; i++) append(sc.nextInt());
         int x = sc.nextInt(), y = sc.nextInt();
 
-        // new head
         Node first = new Node(x);
         if (head == null) {
             head = tail = first;
@@ -62,7 +59,6 @@ public class Question02 {
             head = first;
         }
 
-        // new tail
         Node last = new Node(y);
         last.prev = tail;
         tail.next = last;
