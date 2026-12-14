@@ -12,6 +12,7 @@ public class Question03 {
 
     static Node head, tail;
 
+    // insert at the end, linking both prev and next
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -23,25 +24,25 @@ public class Question03 {
         }
     }
 
+    // line 1: head -> tail using next, line 2: tail -> head using prev
     static void printBoth() {
         if (head == null) {
             System.out.println("Empty");
             return;
         }
-        StringBuilder fwd = new StringBuilder();
         Node last = null;
         for (Node cur = head; cur != null; cur = cur.next) {
-            if (fwd.length() > 0) fwd.append(' ');
-            fwd.append(cur.data);
+            System.out.print(cur.data);
+            if (cur.next != null) System.out.print(" ");
             last = cur;
         }
-        StringBuilder bwd = new StringBuilder();
+        System.out.println();
+
         for (Node cur = last; cur != null; cur = cur.prev) {
-            if (bwd.length() > 0) bwd.append(' ');
-            bwd.append(cur.data);
+            System.out.print(cur.data);
+            if (cur.prev != null) System.out.print(" ");
         }
-        System.out.println(fwd);
-        System.out.println(bwd);
+        System.out.println();
     }
 
     public static void main(String[] args) {
@@ -59,7 +60,7 @@ public class Question03 {
         if (cur.next != null) {
             cur.next.prev = node;
         } else {
-            tail = node;
+            tail = node; // inserted after the last node
         }
         cur.next = node;
 

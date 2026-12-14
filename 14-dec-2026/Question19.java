@@ -12,6 +12,7 @@ public class Question19 {
 
     static Node head;
 
+    // build circular doubly list: last.next = head and head.prev = last
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -33,37 +34,37 @@ public class Question19 {
         for (int i = 0; i < n; i++) append(sc.nextInt());
         int x = sc.nextInt();
 
+        // insert at the beginning - last node reached directly through head.prev
         Node node = new Node(x);
         if (head == null) {
             node.next = node;
             node.prev = node;
         } else {
             Node last = head.prev;
-            node.next = head;   
-            node.prev = last;   
-            last.next = node;   
-            head.prev = node;   
+            node.next = head;   // 1
+            node.prev = last;   // 2
+            last.next = node;   // 3
+            head.prev = node;   // 4
         }
         head = node;
 
-        StringBuilder fwd = new StringBuilder();
+        // head -> tail using next
         Node cur = head;
         do {
-            if (fwd.length() > 0) fwd.append(' ');
-            fwd.append(cur.data);
+            System.out.print(cur.data);
             cur = cur.next;
+            if (cur != head) System.out.print(" ");
         } while (cur != head);
+        System.out.println();
 
-        StringBuilder bwd = new StringBuilder();
+        // tail -> head using prev, starting from head.prev
         Node start = head.prev;
         cur = start;
         do {
-            if (bwd.length() > 0) bwd.append(' ');
-            bwd.append(cur.data);
+            System.out.print(cur.data);
             cur = cur.prev;
+            if (cur != start) System.out.print(" ");
         } while (cur != start);
-
-        System.out.println(fwd);
-        System.out.println(bwd);
+        System.out.println();
     }
 }

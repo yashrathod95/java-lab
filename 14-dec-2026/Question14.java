@@ -12,6 +12,7 @@ public class Question14 {
 
     static Node head, tail;
 
+    // insert at the end and keep the list circular (last.next = head)
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -24,19 +25,19 @@ public class Question14 {
         }
     }
 
+    // stop when we come back to the starting node
     static void printCircular(Node start) {
         if (start == null) {
             System.out.println("Empty");
             return;
         }
-        StringBuilder sb = new StringBuilder();
         Node cur = start;
         do {
-            if (sb.length() > 0) sb.append(' ');
-            sb.append(cur.data);
+            System.out.print(cur.data);
             cur = cur.next;
+            if (cur != start) System.out.print(" ");
         } while (cur != start);
-        System.out.println(sb);
+        System.out.println();
     }
 
     public static void main(String[] args) {
@@ -45,16 +46,18 @@ public class Question14 {
         for (int i = 0; i < n; i++) append(sc.nextInt());
         int x = sc.nextInt(), y = sc.nextInt();
 
+        // insert X at the beginning
         Node first = new Node(x);
         if (head == null) {
             head = tail = first;
             first.next = first;
         } else {
             first.next = head;
-            tail.next = first; 
+            tail.next = first; // last node must point to the new head
             head = first;
         }
 
+        // insert Y at the end
         Node last = new Node(y);
         last.next = head;
         tail.next = last;

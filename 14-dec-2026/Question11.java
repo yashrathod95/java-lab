@@ -12,15 +12,14 @@ public class Question11 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Node current = new Node(sc.next()); 
+        Node current = new Node(sc.next()); // homepage
         int q = sc.nextInt();
 
-        StringBuilder out = new StringBuilder();
         for (int i = 0; i < q; i++) {
             String op = sc.next();
             if (op.equals("visit")) {
                 Node node = new Node(sc.next());
-                current.next = node; 
+                current.next = node; // drops all forward history
                 node.prev = current;
                 current = node;
             } else if (op.equals("back")) {
@@ -29,16 +28,15 @@ public class Question11 {
                     current = current.prev;
                     steps--;
                 }
-                out.append(current.url).append('\n');
-            } else { 
+                System.out.println(current.url);
+            } else { // forward
                 int steps = sc.nextInt();
                 while (steps > 0 && current.next != null) {
                     current = current.next;
                     steps--;
                 }
-                out.append(current.url).append('\n');
+                System.out.println(current.url);
             }
         }
-        System.out.print(out);
     }
 }
