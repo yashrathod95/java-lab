@@ -12,7 +12,6 @@ public class Question05 {
 
     static Node head, tail;
 
-    // insert at the end, linking both prev and next
     static void append(int value) {
         Node node = new Node(value);
         if (head == null) {
@@ -24,7 +23,6 @@ public class Question05 {
         }
     }
 
-    // line 1: head -> tail using next, line 2: tail -> head using prev
     static void printBoth() {
         if (head == null) {
             System.out.println("Empty");
@@ -50,15 +48,13 @@ public class Question05 {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
         for (int i = 0; i < n; i++) append(sc.nextInt());
-        // swap prev and next of every node
         Node cur = head, temp = null;
         while (cur != null) {
             temp = cur.prev;
             cur.prev = cur.next;
             cur.next = temp;
-            cur = cur.prev; // old next
+            cur = cur.prev; 
         }
-        // after the loop temp is the old tail's old prev, so temp.prev is the old tail = new head
         if (temp != null) head = temp.prev;
 
         printBoth();
