@@ -27,7 +27,6 @@ public class Question13 {
         int c = sc.nextInt();
         if (c == 1 && tail != null) tail.next = head;
 
-        // check without using c: start from the 2nd node
         boolean circular = false;
         if (head != null) {
             Node cur = head.next;
