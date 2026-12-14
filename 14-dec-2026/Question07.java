@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Question1 {
+public class Question07 {
     static class Node {
         int data;
         Node prev, next;
@@ -50,6 +50,17 @@ public class Question1 {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
         for (int i = 0; i < n; i++) append(sc.nextInt());
+        Node cur = head;
+        while (cur != null && cur.next != null) {
+            if (cur.data == cur.next.data) {
+                Node dup = cur.next;
+                cur.next = dup.next;
+                if (dup.next != null) dup.next.prev = cur;
+            } else {
+                cur = cur.next;
+            }
+        }
+
         printBoth();
     }
 }

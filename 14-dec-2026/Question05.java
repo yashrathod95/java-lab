@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Question9 {
+public class Question05 {
     static class Node {
         int data;
         Node prev, next;
@@ -50,27 +50,17 @@ public class Question9 {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
         for (int i = 0; i < n; i++) append(sc.nextInt());
-        long t = sc.nextLong();
-
-        Node left = head, right = tail;
-        StringBuilder sb = new StringBuilder();
-        boolean found = false;
-
-        while (left != null && left != right && right.next != left) {
-            long sum = (long) left.data + right.data;
-            if (sum == t) {
-                sb.append(left.data).append(' ').append(right.data).append('\n');
-                found = true;
-                left = left.next;
-                right = right.prev;
-            } else if (sum < t) {
-                left = left.next;
-            } else {
-                right = right.prev;
-            }
+        // swap prev and next of every node
+        Node cur = head, temp = null;
+        while (cur != null) {
+            temp = cur.prev;
+            cur.prev = cur.next;
+            cur.next = temp;
+            cur = cur.prev; // old next
         }
+        // after the loop temp is the old tail's old prev, so temp.prev is the old tail = new head
+        if (temp != null) head = temp.prev;
 
-        if (found) System.out.print(sb);
-        else System.out.println(-1);
+        printBoth();
     }
 }

@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Question8 {
+public class Question06 {
     static class Node {
         int data;
         Node prev, next;
@@ -50,19 +50,24 @@ public class Question8 {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
         for (int i = 0; i < n; i++) append(sc.nextInt());
-        Node left = head, right = tail;
-        boolean palindrome = true;
+        int x = sc.nextInt();
 
-        // stop when the pointers meet (odd length) or cross (even length)
-        while (left != null && left != right && right.next != left) {
-            if (left.data != right.data) {
-                palindrome = false;
-                break;
+        Node cur = head;
+        while (cur != null) {
+            Node nxt = cur.next;
+            if (cur.data == x) {
+                if (cur.prev != null) {
+                    cur.prev.next = cur.next;
+                } else {
+                    head = cur.next;
+                }
+                if (cur.next != null) {
+                    cur.next.prev = cur.prev;
+                }
             }
-            left = left.next;
-            right = right.prev;
+            cur = nxt;
         }
 
-        System.out.println(palindrome ? "Yes" : "No");
+        printBoth();
     }
 }
