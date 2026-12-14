@@ -12,7 +12,7 @@ public class Question11 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Node current = new Node(sc.next()); // homepage
+        Node current = new Node(sc.next()); 
         int q = sc.nextInt();
 
         StringBuilder out = new StringBuilder();
@@ -20,7 +20,7 @@ public class Question11 {
             String op = sc.next();
             if (op.equals("visit")) {
                 Node node = new Node(sc.next());
-                current.next = node; // drops all forward history
+                current.next = node; 
                 node.prev = current;
                 current = node;
             } else if (op.equals("back")) {
@@ -30,7 +30,7 @@ public class Question11 {
                     steps--;
                 }
                 out.append(current.url).append('\n');
-            } else { // forward
+            } else { 
                 int steps = sc.nextInt();
                 while (steps > 0 && current.next != null) {
                     current = current.next;
