@@ -10,6 +10,6 @@ Solutions for the Bosscoder BTCS201 Java lab worksheets.
 
 ```bash
 cd 14-dec-2026
-javac Question1.java
-java Question1
+javac Question01.java
+java Question01
 ```
